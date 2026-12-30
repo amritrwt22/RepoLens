@@ -17,7 +17,20 @@
     <!-- Viewport: page scales correctly on mobile screens. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Title shown in browser tab. -->
-    <title>frontend</title>
+    <title>RepoLens</title>
+    <!-- Theme before first paint: read the saved theme (same
+         localStorage key as src/theme.ts) and set data-theme on
+         <html> immediately, so a light-theme user never sees a
+         dark flash while React loads. Dark is the default. -->
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('repolens-theme')
+        document.documentElement.dataset.theme =
+          savedTheme === 'light' ? 'light' : 'dark'
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
   </head>
   <body>
     <!-- Empty container. React will draw whole app inside this div. -->

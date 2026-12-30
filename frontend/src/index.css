@@ -1,26 +1,34 @@
 /*
- * index.css — Global styles and design tokens.
+ * index.css — Global styles and design tokens (dark + light themes).
  *
  * Purpose: Load Tailwind and define shared colours/fonts in one
- *   place so every component stays consistent.
+ *   place so every component stays consistent in BOTH themes.
  * Working: main.tsx imports this once. Tailwind scans components
  *   for classes like p-6 / bg-card and generates that CSS.
  *   @theme tokens become utilities: --color-card allows bg-card.
- * Responsibilities: import Tailwind, define prototype tokens,
- *   set page background/text defaults.
+ *   The @theme values below are the DARK theme (the default).
+ *   When <html data-theme="light"> is set, the override block
+ *   further down replaces the same token variables with light
+ *   values. Utilities like bg-page read the variable, not a fixed
+ *   colour, so the whole page recolours from that one attribute
+ *   change — no component code changes per theme.
+ * Responsibilities: import Tailwind, define dark tokens, define
+ *   light token overrides, set page background/text defaults.
  * Relations: components use utilities; this file defines them.
- *   Dark/light task later swaps token values in one place.
+ *   theme.ts sets data-theme and persists the choice.
+ *   Topbar.tsx/App.tsx only use token utilities, never raw colours.
  */
 
 /* Load Tailwind reset + utility generation. */
 @import "tailwindcss";
 
-/* Design tokens. No blue except cat logo (later task). */
+/* Dark design tokens (default theme). No blue anywhere except the
+   neon cat logo image itself, per the prototype. */
 @theme {
   --color-page: #111113;   /* page background, near-black */
-  --color-card: #1a1a1a;   /* card background */
-  --color-ink: #f5f5f7;    /* main text */
-  --color-muted: #a1a1aa;  /* secondary text */
+  --color-card: #1a1a1a;   /* card background, slightly lifted */
+  --color-ink: #f5f5f7;    /* main text, near-white */
+  --color-muted: #a1a1aa;  /* secondary text, grey */
   --color-line: #2d2d34;   /* hairline borders */
   --color-coral: #ff7a59;  /* prototype accent */
   --color-pink: #f472b6;   /* prototype accent */
@@ -29,10 +37,40 @@
   --font-mono: ui-monospace, Consolas, monospace;
 }
 
-/* Page defaults; components override with utilities. */
+/* Tell the browser which built-in colour scheme to use for things
+   CSS does not style directly (scrollbars, form controls).
+   Dark is the default, matching the tokens above. */
+:root {
+  color-scheme: dark;
+}
+
+/* Light theme token overrides.
+   Selector reads: the <html> element when it has data-theme="light".
+   Same variable names as @theme, light values. Because utilities
+   resolve var(--color-page) etc. at use time, flipping the attribute
+   swaps every colour on the page at once. Accents get slightly
+   deeper values here so they keep enough contrast on white. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-page: #faf9f7;   /* page background, warm off-white */
+  --color-card: #ffffff;   /* card background, pure white */
+  --color-ink: #18181b;    /* main text, near-black */
+  --color-muted: #5f5f6b;  /* secondary text, darker grey */
+  --color-line: #e4e1da;   /* hairline borders, warm light grey */
+  --color-coral: #e85d3d;  /* prototype accent, deeper for light */
+  --color-pink: #db2777;   /* prototype accent, deeper for light */
+  --color-violet: #6d5df6; /* prototype accent, deeper for light */
+}
+
+/* Page defaults; components override with utilities.
+   transition animates background/text colour when the theme flips,
+   so the switch fades instead of snapping. */
 body {
   margin: 0;
   background: var(--color-page);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
