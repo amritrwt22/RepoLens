@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Local study/implementation docs — personal notes, not pushed.
+# (Root .gitignore "docs/" only covers the repo-root docs folder,
+# so frontend/docs/ needs its own entry here.)
+docs/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
