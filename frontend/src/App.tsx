@@ -88,8 +88,8 @@ function App() {
               {theme} in braces inserts the live state value, so
               this line updates the moment the toggle is clicked. */}
           <p className="mt-2 text-muted">
-            Current theme: {theme}. Use the sun/moon button in the
-            topbar to switch, then reload — your choice is remembered.
+            Current theme: {theme}. Use the sun/moon button in the topbar to switch, then reload —
+            your choice is remembered.
           </p>
           {/* Accent dots: flex row, gap-2 spacing, h-3 w-3 size,
               rounded-full circles, prototype accent tokens. */}

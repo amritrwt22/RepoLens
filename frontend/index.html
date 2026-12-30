@@ -25,8 +25,7 @@
     <script>
       try {
         var savedTheme = localStorage.getItem('repolens-theme')
-        document.documentElement.dataset.theme =
-          savedTheme === 'light' ? 'light' : 'dark'
+        document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark'
       } catch (e) {
         document.documentElement.dataset.theme = 'dark'
       }

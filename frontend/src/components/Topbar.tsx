@@ -94,9 +94,7 @@ function Topbar({ theme, onToggleTheme }: TopbarProps) {
               the main text token (near-white in dark, near-black in
               light). tracking-tight slightly tightens letter spacing
               for a logo feel. */}
-          <span className="text-lg font-semibold tracking-tight text-ink">
-            RepoLens
-          </span>
+          <span className="text-lg font-semibold tracking-tight text-ink">RepoLens</span>
         </a>
 
         {/* Right side: nav links + theme toggle in one row.
@@ -107,19 +105,13 @@ function Topbar({ theme, onToggleTheme }: TopbarProps) {
               text-sm small text, text-muted secondary colour,
               hover:text-ink brightens on mouse hover,
               transition-colors animates that colour change. */}
-          <a
-            href="#gallery"
-            className="text-sm text-muted transition-colors hover:text-ink"
-          >
+          <a href="#gallery" className="text-sm text-muted transition-colors hover:text-ink">
             Gallery
           </a>
 
           {/* About link: anchor to the About section added in a
               later task (id="about"). Same styling as Gallery. */}
-          <a
-            href="#about"
-            className="text-sm text-muted transition-colors hover:text-ink"
-          >
+          <a href="#about" className="text-sm text-muted transition-colors hover:text-ink">
             About
           </a>
 
