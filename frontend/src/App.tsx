@@ -1,122 +1,42 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+/**
+ * App.tsx — Root component (Task 2 Tailwind proof card).
+ *
+ * Purpose: Prove Tailwind works. NOT home page yet. One centred
+ *   card styled only with Tailwind utility classes.
+ * Working: main.tsx renders <App />. Each className utility
+ *   (p-6, rounded-2xl, bg-card) becomes CSS via Tailwind plugin.
+ *   Read classes left to right; no App.css needed.
+ * Responsibilities: render proof card with tokens.
+ * Relations: index.css defines bg-card/text-muted/border-line.
+ *   Later tasks replace this with real home components.
+ */
 
+// App component: function returning TSX describing screen.
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    // main: min-h-screen full height, flex centre both ways,
+    // bg-page token background, p-6 padding.
+    <main className="flex min-h-screen items-center justify-center bg-page p-6">
+      {/* Card: w-full max-w-md width, rounded-2xl corners,
+          border-line hairline, bg-card token, p-6, text-ink. */}
+      <div className="w-full max-w-md rounded-2xl border border-line bg-card p-6 text-ink">
+        {/* Heading: text-2xl large, font-semibold. */}
+        <h1 className="text-2xl font-semibold">RepoLens</h1>
+        {/* mt-2 margin top, text-muted secondary colour. */}
+        <p className="mt-2 text-muted">
+          Tailwind is working. This proof card uses utility classes
+          and design tokens only.
+        </p>
+        {/* Accent dots: flex row gap-2, h-3 w-3, rounded-full. */}
+        <div className="mt-4 flex gap-2">
+          <span className="h-3 w-3 rounded-full bg-coral" />
+          <span className="h-3 w-3 rounded-full bg-pink" />
+          <span className="h-3 w-3 rounded-full bg-violet" />
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      </div>
+    </main>
   )
 }
 
+// Export so main.tsx can import App.
 export default App
