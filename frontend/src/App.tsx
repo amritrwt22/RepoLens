@@ -40,6 +40,10 @@ import { applyTheme, getInitialTheme, type Theme } from './theme'
 // Topbar component (brand, links, theme toggle button).
 import Topbar from './components/Topbar'
 import Hero from './components/Hero'
+import Gallery from './components/Gallery'
+import About from './components/About'
+import Footer from './components/Footer'
+import { sampleRepositories } from './repositories'
 
 // App component: function returning TSX describing the screen.
 function App() {
@@ -75,8 +79,27 @@ function App() {
 
       {/* Home hero (Task 7), prototype-exact. Wrap max-width
           1180px like prototype .wrap. */}
-      <main className="mx-auto max-w-[1180px] px-[clamp(16px,3vw,32px)]">
+      <main className="mx-auto max-w-[1180px] px-[clamp(16px,3vw,32px)] pb-16">
         <Hero />
+        {/* Gallery (Task 8) with sample data; API wiring later.
+            Add repo scrolls up and focuses hero input, prototype
+            behaviour. */}
+        <Gallery
+          repositories={sampleRepositories}
+          onAddRepo={() => {
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+            window.setTimeout(() => document.getElementById('index-input')?.focus(), 450)
+          }}
+        />
+        {/* About + Footer (Task 9), prototype-exact. CTA scrolls
+            up and focuses hero input like Add repo. */}
+        <About
+          onIndexFirstRepo={() => {
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+            window.setTimeout(() => document.getElementById('index-input')?.focus(), 450)
+          }}
+        />
+        <Footer />
       </main>
     </div>
   )
