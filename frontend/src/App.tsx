@@ -39,6 +39,7 @@ import { applyTheme, getInitialTheme, type Theme } from './theme'
 
 // Topbar component (brand, links, theme toggle button).
 import Topbar from './components/Topbar'
+import Hero from './components/Hero'
 
 // App component: function returning TSX describing the screen.
 function App() {
@@ -72,33 +73,10 @@ function App() {
           toggle callback (to report button clicks back up here). */}
       <Topbar theme={theme} onToggleTheme={handleToggleTheme} />
 
-      {/* Placeholder main area — shell proof only, replaced by the
-          real home page in later tasks.
-          flex centres the card; px-6 side padding; py-16 vertical
-          breathing room below the topbar. */}
-      <main className="flex justify-center px-6 py-16">
-        {/* Card: w-full max-w-md width cap, rounded-2xl corners,
-            border-line hairline, bg-card token, p-6 padding.
-            All colours are tokens, so this card recolours with the
-            theme exactly like the topbar does. */}
-        <div className="w-full max-w-md rounded-2xl border border-line bg-card p-6">
-          {/* Heading: text-2xl large, font-semibold. */}
-          <h1 className="text-2xl font-semibold">App shell is working</h1>
-          {/* mt-2 margin top, text-muted secondary colour. The
-              {theme} in braces inserts the live state value, so
-              this line updates the moment the toggle is clicked. */}
-          <p className="mt-2 text-muted">
-            Current theme: {theme}. Use the sun/moon button in the topbar to switch, then reload —
-            your choice is remembered.
-          </p>
-          {/* Accent dots: flex row, gap-2 spacing, h-3 w-3 size,
-              rounded-full circles, prototype accent tokens. */}
-          <div className="mt-4 flex gap-2">
-            <span className="h-3 w-3 rounded-full bg-coral" />
-            <span className="h-3 w-3 rounded-full bg-pink" />
-            <span className="h-3 w-3 rounded-full bg-violet" />
-          </div>
-        </div>
+      {/* Home hero (Task 7), prototype-exact. Wrap max-width
+          1180px like prototype .wrap. */}
+      <main className="mx-auto max-w-[1180px] px-[clamp(16px,3vw,32px)]">
+        <Hero />
       </main>
     </div>
   )

@@ -58,7 +58,7 @@ describe('App theme flow', () => {
 
     // Placeholder card announces the live theme; the toggle
     // offers light; <html> carries data-theme="dark" for CSS.
-    expect(screen.getByText(/Current theme: dark/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /understand/ })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Switch to light theme' })).toBeInTheDocument()
     expect(document.documentElement.dataset.theme).toBe('dark')
   })
@@ -73,7 +73,7 @@ describe('App theme flow', () => {
     // Assert all three places agree on light: visible text,
     // <html> attribute (CSS recolour), saved choice (reload).
     // The toggle now offers switching back to dark.
-    expect(screen.getByText(/Current theme: light/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Switch to dark theme' })).toBeInTheDocument()
     expect(document.documentElement.dataset.theme).toBe('light')
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe('light')
     expect(screen.getByRole('button', { name: 'Switch to dark theme' })).toBeInTheDocument()
@@ -86,7 +86,7 @@ describe('App theme flow', () => {
     await user.click(screen.getByRole('button', { name: 'Switch to light theme' }))
     await user.click(screen.getByRole('button', { name: 'Switch to dark theme' }))
 
-    expect(screen.getByText(/Current theme: dark/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /understand/ })).toBeInTheDocument()
     expect(document.documentElement.dataset.theme).toBe('dark')
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe('dark')
   })
@@ -98,7 +98,7 @@ describe('App theme flow', () => {
     render(<App />)
 
     // First render is already light — no dark flash, no click.
-    expect(screen.getByText(/Current theme: light/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Switch to dark theme' })).toBeInTheDocument()
     expect(document.documentElement.dataset.theme).toBe('light')
   })
 })
