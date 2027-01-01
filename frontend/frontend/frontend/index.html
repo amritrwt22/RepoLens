@@ -1,0 +1,41 @@
+<!doctype html>
+<!--
+  index.html — First file browser loads.
+
+  Purpose: provide empty page shell and load React entry file.
+  Working: browser opens this -> sees <div id="root"> empty ->
+           loads /src/main.tsx -> React fills root with App screen.
+  Relations: main.tsx renders into #root. Vite serves this file in dev
+             and uses it as template for production build.
+-->
+<html lang="en">
+  <head>
+    <!-- Character encoding: lets browser display text correctly. -->
+    <meta charset="UTF-8" />
+    <!-- Favicon: small icon shown in browser tab. Neon cat logo,
+         served as a static file from public/favicon.png. -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- Viewport: page scales correctly on mobile screens. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Title shown in browser tab. -->
+    <title>RepoLens</title>
+    <!-- Theme before first paint: read the saved theme (same
+         localStorage key as src/theme.ts) and set data-theme on
+         <html> immediately, so a light-theme user never sees a
+         dark flash while React loads. Dark is the default. -->
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('repolens-theme')
+        document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark'
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Empty container. React will draw whole app inside this div. -->
+    <div id="root"></div>
+    <!-- Entry script. type="module" enables import/export syntax. -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

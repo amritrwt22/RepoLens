@@ -1,0 +1,9 @@
+# .prettierignore — files Prettier must never reformat.
+# Purpose: build output, dependencies and lockfiles are generated,
+#   formatting them wastes time and creates noisy diffs.
+# Relations: .prettierrc.json holds style rules; package.json
+#   "format" / "format:check" scripts respect this ignore list.
+dist
+node_modules
+package-lock.json
+docs

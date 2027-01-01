@@ -1,0 +1,563 @@
+/*
+ * index.css — Global styles and design tokens (dark + light themes).
+ *
+ * Purpose: Load Tailwind and define shared colours/fonts in one
+ *   place so every component stays consistent in BOTH themes.
+ * Working: main.tsx imports this once. Tailwind scans components
+ *   for classes like p-6 / bg-card and generates that CSS.
+ *   @theme tokens become utilities: --color-card allows bg-card.
+ *   The @theme values below are the DARK theme (the default).
+ *   When <html data-theme="light"> is set, the override block
+ *   further down replaces the same token variables with light
+ *   values. Utilities like bg-page read the variable, not a fixed
+ *   colour, so the whole page recolours from that one attribute
+ *   change — no component code changes per theme.
+ * Responsibilities: import Tailwind, define dark tokens, define
+ *   light token overrides, set page background/text defaults.
+ * Relations: components use utilities; this file defines them.
+ *   theme.ts sets data-theme and persists the choice.
+ *   Topbar.tsx/App.tsx only use token utilities, never raw colours.
+ */
+
+/* Load Tailwind reset + utility generation. */
+@import 'tailwindcss';
+
+/* Dark design tokens (default theme). No blue anywhere except the
+   neon cat logo image itself, per the prototype. */
+@theme {
+  --color-page: #101010; /* page background, near-black */
+  --color-card: #1a1a1a; /* card background, slightly lifted */
+  --color-ink: #f5f5f7; /* main text, near-white */
+  --color-muted: #a3a3a3; /* secondary text, grey */
+  --color-line: #3d3d3d; /* hairline borders */
+  --color-coral: #ff6b4a; /* prototype accent */
+  --color-pink: #ff5c9e; /* prototype accent */
+  --color-violet: #c084fc; /* prototype accent */
+  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+}
+
+/* Tell the browser which built-in colour scheme to use for things
+   CSS does not style directly (scrollbars, form controls).
+   Dark is the default, matching the tokens above. */
+:root {
+  color-scheme: dark;
+}
+
+/* Light theme token overrides.
+   Selector reads: the <html> element when it has data-theme="light".
+   Same variable names as @theme, light values. Because utilities
+   resolve var(--color-page) etc. at use time, flipping the attribute
+   swaps every colour on the page at once. Accents get slightly
+   deeper values here so they keep enough contrast on white. */
+html[data-theme='light'] {
+  color-scheme: light;
+  --color-page: #fafafa; /* page background, warm off-white */
+  --color-card: #ffffff; /* card background, pure white */
+  --color-ink: #171717; /* main text, near-black */
+  --color-muted: #525252; /* secondary text, darker grey */
+  --color-line: #d4d4d4; /* hairline borders, warm light grey */
+  --color-coral: #ff6b4a; /* prototype accent, deeper for light */
+  --color-pink: #ff5c9e; /* prototype accent, deeper for light */
+  --color-violet: #9333ea; /* prototype accent, deeper for light */
+}
+
+/* Page defaults; components override with utilities.
+   transition animates background/text colour when the theme flips,
+   so the switch fades instead of snapping. */
+body {
+  margin: 0;
+  background:
+    radial-gradient(680px 420px at 90% -8%, rgba(147, 51, 234, 0.2), transparent 65%),
+    radial-gradient(600px 400px at -6% 6%, rgba(255, 107, 74, 0.14), transparent 65%),
+    radial-gradient(700px 460px at 55% 112%, rgba(255, 92, 158, 0.1), transparent 65%),
+    var(--color-page);
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* ===== Task 7 hero: prototype-exact values =====
+   Copied from repolens-animated-prototype .home-hero/.big-search:
+   sizes, spacing, gradient, shadows. Tokens above supply colours;
+   dark/light swap via data-theme. No blue except cat logo. */
+.hero {
+  text-align: center;
+  padding: clamp(52px, 10vh, 104px) 0 14px;
+}
+.hero-mark-wrap {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 26px;
+}
+.hero-cat-glow {
+  position: absolute;
+  inset: -22px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(14px);
+  opacity: 0.55;
+  background:
+    radial-gradient(circle at 32% 58%, rgba(255, 92, 158, 0.55), transparent 58%),
+    radial-gradient(circle at 70% 42%, rgba(147, 51, 234, 0.45), transparent 62%),
+    radial-gradient(circle at 50% 88%, rgba(255, 107, 74, 0.32), transparent 60%);
+}
+.hero-cat-tile {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #000;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.38),
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 0 26px rgba(255, 92, 158, 0.28);
+  animation: heroCatPulse 3.2s ease-in-out infinite alternate;
+}
+@keyframes heroCatPulse {
+  from {
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.38),
+      0 0 16px rgba(255, 92, 158, 0.18);
+  }
+  to {
+    box-shadow:
+      0 20px 44px rgba(0, 0, 0, 0.4),
+      0 0 36px rgba(255, 92, 158, 0.45),
+      0 0 52px rgba(147, 51, 234, 0.25);
+  }
+}
+.hero-mark {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  filter: saturate(1.2) brightness(1.12);
+}
+.hero-title {
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+.hero-grad {
+  background: linear-gradient(
+    92deg,
+    #ff6b4a 0%,
+    #ff5c9e 25%,
+    #c084fc 50%,
+    #ff5c9e 75%,
+    #ff6b4a 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: heroGradShift 12s linear infinite;
+}
+html[data-theme='light'] .hero-grad {
+  background-image: linear-gradient(
+    92deg,
+    #ff6b4a 0%,
+    #ff5c9e 25%,
+    #9333ea 50%,
+    #ff5c9e 75%,
+    #ff6b4a 100%
+  );
+}
+@keyframes heroGradShift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+.hero-sub {
+  color: var(--color-muted);
+  font-size: 16px;
+  margin-top: 18px;
+  line-height: 1.5;
+}
+.hero-sub b {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.hero-search {
+  max-width: 680px;
+  margin: 38px auto 0;
+  text-align: left;
+}
+.hero-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  padding: 6px 6px 6px 20px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.hero-box:focus-within {
+  border-color: rgba(147, 51, 234, 0.6);
+  box-shadow:
+    0 0 0 4px rgba(147, 51, 234, 0.15),
+    0 22px 50px rgba(0, 0, 0, 0.35);
+}
+.hero-box svg {
+  color: var(--color-muted);
+  flex: none;
+}
+.hero-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 16.5px;
+  height: 50px;
+  font-family: var(--font-mono);
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+.hero-box input::placeholder {
+  color: var(--color-muted);
+  font-family: var(--font-sans);
+}
+.hero-btn {
+  flex: none;
+  background: var(--color-ink);
+  color: var(--color-page);
+  font-weight: 600;
+  font-size: 15.5px;
+  padding: 0 26px;
+  height: 50px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  border: none;
+  transition:
+    transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.2s;
+}
+.hero-btn:hover {
+  filter: brightness(1.08);
+}
+.hero-btn:active {
+  transform: scale(0.96);
+}
+.hero-hint {
+  margin-top: 13px;
+  font-size: 13.5px;
+  color: var(--color-muted);
+  text-align: center;
+  min-height: 19px;
+  line-height: 1.45;
+}
+.hero-hint-error {
+  color: #ff9d85;
+  font-weight: 550;
+}
+html[data-theme='light'] .hero-hint-error {
+  color: #c2410c;
+}
+.hero-box-error {
+  border-color: rgba(217, 72, 32, 0.65);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-grad,
+  .hero-cat-tile {
+    animation: none;
+  }
+}
+
+/* ===== Task 8 gallery: prototype-exact values =====
+   Copied from repolens-animated-prototype .gallery-head/.cards/
+   .repo-card/.add-card/.gallery-empty. Neutral hover only:
+   lift, border, shadow, sheen, arrow invert — no colour. */
+.gallery-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 56px 0 20px;
+  scroll-margin-top: 82px;
+}
+.gallery-head h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+}
+.gallery-head p {
+  color: var(--color-muted);
+  font-size: 14.5px;
+  margin-top: 5px;
+}
+.gallery-count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding-bottom: 8px;
+}
+@media (max-width: 1020px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .gallery-empty {
+    padding: 42px 22px;
+  }
+}
+.repo-card {
+  position: relative;
+  text-align: left;
+  width: 100%;
+  background: var(--color-card);
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 20px 22px;
+  min-height: 168px;
+  overflow: hidden;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.3s,
+    background-color 0.35s,
+    transform 0.3s ease;
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  color: var(--color-ink);
+  font-family: inherit;
+}
+.repo-card > * {
+  position: relative;
+  z-index: 1;
+}
+.repo-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.06),
+    transparent 68%
+  );
+}
+html[data-theme='light'] .repo-card::before {
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 0, 0, 0.045),
+    transparent 68%
+  );
+}
+.repo-card:hover,
+.repo-card:focus-visible {
+  border-color: #3d3d3d;
+  transform: translateY(-4px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+}
+html[data-theme='light'] .repo-card {
+  border-color: #e5e5e5;
+}
+html[data-theme='light'] .repo-card:hover,
+html[data-theme='light'] .repo-card:focus-visible {
+  border-color: #d4d4d4;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.13);
+}
+.repo-card:hover::before,
+.repo-card:focus-visible::before {
+  opacity: 1;
+}
+.card-title {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  word-break: break-word;
+}
+.card-slash {
+  color: var(--color-muted);
+  font-weight: 400;
+  margin: 0 2px;
+}
+.card-desc {
+  color: var(--color-muted);
+  font-size: 14.5px;
+  line-height: 1.52;
+  margin-top: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+.card-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+.card-stars svg {
+  flex: none;
+  color: #b5b5b5;
+}
+.arrow-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: #2b2b2b;
+  color: #e5e5e5;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+html[data-theme='light'] .arrow-circle {
+  background: #f0f0f0;
+  color: #404040;
+}
+.repo-card:hover .arrow-circle,
+.repo-card:focus-visible .arrow-circle {
+  background: var(--color-ink);
+  color: var(--color-page);
+  transform: translateX(3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.add-card {
+  background: linear-gradient(120deg, #242424 0%, #37304a 58%, #4b4566 100%);
+  color: #ffffff;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+html[data-theme='light'] .add-card {
+  background: linear-gradient(135deg, #f0eef5 0%, #e2ddf0 55%, #d5cdea 100%);
+  color: #171717;
+}
+.add-card::before {
+  background: radial-gradient(
+    340px circle at var(--mx, 80%) var(--my, 10%),
+    rgba(255, 255, 255, 0.06),
+    transparent 65%
+  );
+}
+html[data-theme='light'] .add-card::before {
+  background: radial-gradient(
+    340px circle at var(--mx, 80%) var(--my, 10%),
+    rgba(0, 0, 0, 0.045),
+    transparent 65%
+  );
+}
+.add-plus {
+  display: grid;
+  place-items: center;
+}
+.add-title {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  margin-top: 14px;
+}
+.add-arrow {
+  margin-top: auto;
+  align-self: flex-end;
+}
+.gallery-empty {
+  border: 1px dashed var(--color-line);
+  border-radius: 16px;
+  background: var(--color-card);
+  padding: 52px 28px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+.gallery-empty-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--color-page);
+  border: 1px solid var(--color-line);
+  color: var(--color-muted);
+  display: grid;
+  place-items: center;
+}
+.gallery-empty h3 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.gallery-empty p {
+  color: var(--color-muted);
+  font-size: 14.5px;
+  line-height: 1.58;
+  margin: 8px auto 0;
+  max-width: 420px;
+}
+.gallery-empty-btn {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-ink);
+  color: var(--color-page);
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 0 20px;
+  height: 44px;
+  border-radius: 11px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  border: none;
+  cursor: pointer;
+  transition:
+    transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.2s;
+}
+.gallery-empty-btn:hover {
+  filter: brightness(1.08);
+}
+.gallery-empty-btn:active {
+  transform: scale(0.96);
+}
+@media (prefers-reduced-motion: reduce) {
+  .repo-card,
+  .arrow-circle {
+    transition: none;
+  }
+  .repo-card:hover {
+    transform: none;
+  }
+}
