@@ -41,6 +41,8 @@ import { applyTheme, getInitialTheme, type Theme } from './theme'
 import Topbar from './components/Topbar'
 import Hero from './components/Hero'
 import Gallery from './components/Gallery'
+import About from './components/About'
+import Footer from './components/Footer'
 import { sampleRepositories } from './repositories'
 
 // App component: function returning TSX describing the screen.
@@ -89,6 +91,15 @@ function App() {
             window.setTimeout(() => document.getElementById('index-input')?.focus(), 450)
           }}
         />
+        {/* About + Footer (Task 9), prototype-exact. CTA scrolls
+            up and focuses hero input like Add repo. */}
+        <About
+          onIndexFirstRepo={() => {
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+            window.setTimeout(() => document.getElementById('index-input')?.focus(), 450)
+          }}
+        />
+        <Footer />
       </main>
     </div>
   )
