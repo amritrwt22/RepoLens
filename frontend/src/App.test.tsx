@@ -101,4 +101,24 @@ describe('App theme flow', () => {
     expect(screen.getByRole('button', { name: 'Switch to dark theme' })).toBeInTheDocument()
     expect(document.documentElement.dataset.theme).toBe('light')
   })
+
+  test('Cmd+K opens search palette, Esc closes it, trigger reopens', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    // Closed at first: no dialog on the page.
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+
+    // Cmd+K opens the palette dialog.
+    await user.keyboard('{Meta>}k{/Meta}')
+    expect(screen.getByRole('dialog', { name: 'Search indexed repositories' })).toBeInTheDocument()
+
+    // Esc closes it again.
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+
+    // Topbar search trigger (desktop box is first) reopens it.
+    await user.click(screen.getAllByRole('button', { name: 'Search indexed repositories' })[0])
+    expect(screen.getByRole('dialog', { name: 'Search indexed repositories' })).toBeInTheDocument()
+  })
 })

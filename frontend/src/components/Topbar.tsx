@@ -48,6 +48,10 @@ interface TopbarProps {
   theme: Theme
   // Called when the user clicks the toggle. App flips its state.
   onToggleTheme: () => void
+  // Optional: called when the search box / icon is clicked.
+  // App opens the ⌘K palette. Optional so older tests/callers
+  // without search still typecheck.
+  onOpenSearch?: () => void
 }
 
 /**
@@ -56,7 +60,12 @@ interface TopbarProps {
  * Input: theme (current Theme), onToggleTheme (click handler).
  * Output: TSX for the <header> bar.
  */
-function Topbar({ theme, onToggleTheme }: TopbarProps) {
+function Topbar({ theme, onToggleTheme, onOpenSearch }: TopbarProps) {
+  // Shortcut label: ⌘K on Apple devices, Ctrl K elsewhere
+  // (prototype behaviour).
+  const shortcutLabel = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '')
+    ? '⌘K'
+    : 'Ctrl K'
   // The button offers the OTHER theme: in dark mode it shows a sun
   // ("switch to light"), in light mode a moon ("switch to dark").
   const isDark = theme === 'dark'
@@ -75,7 +84,7 @@ function Topbar({ theme, onToggleTheme }: TopbarProps) {
           aligns them vertically, justify-between pushes brand left
           and links/toggle right, px-6/py-3 are horizontal/vertical
           padding. */}
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
         {/* Brand: cat logo + name, wrapped in a link to the top of
             the home page. flex + items-center + gap-3 put the image
             and text side by side with spacing. */}
@@ -96,6 +105,33 @@ function Topbar({ theme, onToggleTheme }: TopbarProps) {
               for a logo feel. */}
           <span className="text-lg font-semibold tracking-tight text-ink">RepoLens</span>
         </a>
+
+        {/* Search trigger (Task 10): prototype .top-search box.
+            Clicking opens the ⌘K palette; hidden under 860px,
+            where the round icon button in the nav takes over. */}
+        <button
+          type="button"
+          className="top-search"
+          aria-haspopup="dialog"
+          aria-label="Search indexed repositories"
+          onClick={onOpenSearch}
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span className="top-search-label">Search repositories…</span>
+          <kbd aria-hidden="true">{shortcutLabel}</kbd>
+        </button>
 
         {/* Right side: nav links + theme toggle in one row.
             nav is the semantic navigation landmark. */}
@@ -127,6 +163,30 @@ function Topbar({ theme, onToggleTheme }: TopbarProps) {
           >
             GitHub
           </a>
+
+          {/* Mobile search icon (Task 10): prototype
+              .search-icon-btn, shown only under 860px. */}
+          <button
+            type="button"
+            className="search-icon-btn"
+            aria-haspopup="dialog"
+            aria-label="Search indexed repositories"
+            onClick={onOpenSearch}
+          >
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </button>
 
           {/* Theme toggle button.
               type="button": plain button, never submits a form.

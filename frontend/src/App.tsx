@@ -43,6 +43,7 @@ import Hero from './components/Hero'
 import Gallery from './components/Gallery'
 import About from './components/About'
 import Footer from './components/Footer'
+import SearchPalette from './components/SearchPalette'
 import { sampleRepositories } from './repositories'
 
 // App component: function returning TSX describing the screen.
@@ -68,6 +69,27 @@ function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
   }
 
+  // Search palette open state (Task 10). App owns it because
+  // three things control it: topbar search trigger, global
+  // Cmd/Ctrl+K shortcut, and Esc / backdrop / choosing a repo.
+  const [isSearchOpen, setIsSearchOpen] = useState(false)
+
+  // Global shortcut, prototype behaviour: Cmd/Ctrl+K toggles
+  // the palette from anywhere; Esc closes it while open.
+  useEffect(() => {
+    function handleGlobalKeyDown(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setIsSearchOpen((prev) => !prev)
+      } else if (event.key === 'Escape' && isSearchOpen) {
+        event.preventDefault()
+        setIsSearchOpen(false)
+      }
+    }
+    document.addEventListener('keydown', handleGlobalKeyDown)
+    return () => document.removeEventListener('keydown', handleGlobalKeyDown)
+  }, [isSearchOpen])
+
   return (
     // Shell wrapper: min-h-screen = at least full viewport height,
     // bg-page/text-ink token colours (swap with theme),
@@ -75,7 +97,11 @@ function App() {
     <div className="min-h-screen bg-page text-ink transition-colors">
       {/* Topbar receives current theme (to pick its icon) and the
           toggle callback (to report button clicks back up here). */}
-      <Topbar theme={theme} onToggleTheme={handleToggleTheme} />
+      <Topbar
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+        onOpenSearch={() => setIsSearchOpen(true)}
+      />
 
       {/* Home hero (Task 7), prototype-exact. Wrap max-width
           1180px like prototype .wrap. */}
@@ -101,6 +127,13 @@ function App() {
         />
         <Footer />
       </main>
+
+      {/* Search palette (Task 10): mounted only while open, so
+          each open starts fresh. Choosing a repo closes it for
+          now; repo-page navigation is a later task. */}
+      {isSearchOpen && (
+        <SearchPalette repositories={sampleRepositories} onClose={() => setIsSearchOpen(false)} />
+      )}
     </div>
   )
 }
